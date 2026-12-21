@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: iphone-store
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/products
+    envVars:
+      - key: DATA_DIR
+        value: /var/data
+      - key: PORT
+        value: 10000
+    disk:
+      name: iphone-store-data
+      mountPath: /var/data
+      sizeGB: 1
