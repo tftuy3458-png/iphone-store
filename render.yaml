@@ -7,10 +7,6 @@ services:
     healthCheckPath: /api/products
     envVars:
       - key: DATA_DIR
-        value: /var/data
+        value: /app/data
       - key: PORT
         value: 10000
-    disk:
-      name: iphone-store-data
-      mountPath: /var/data
-      sizeGB: 1
